@@ -1,1 +1,12 @@
 .claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Source PDFs should not be published
+carousels/**/*.pdf

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Prem-emptive theme check to prevent flash
+        (function () {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <title>LinkedIn Posts | Vijay Olety</title>
+    <meta name="description"
+        content="Vijay Olety is a Product & Platform Engineering Leader with 19+ years of experience in scaling startups (acquired by Cisco), Fintech (Multipl), and enterprise systems. AWS Certified Solutions Architect.">
+    <meta name="keywords"
+        content="Vijay Olety, Engineering Leader, Product Engineering, Platform Engineering, AWS Solutions Architect, Fintech Leader, Startup Founder, Cisco Acquisition, Bengaluru Tech, Scalability expert">
+    <link rel="canonical" href="https://vijayolety.com/carousels.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vijayolety.com/carousels.html">
+    <meta property="og:title" content="LinkedIn Posts | Vijay Olety">
+    <meta property="og:description"
+        content="19+ years of experience building hyperscale systems and leading global engineering teams.">
+    <meta property="og:image" content="https://vijayolety.com/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://vijayolety.com/carousels.html">
+    <meta property="twitter:title" content="LinkedIn Posts | Vijay Olety">
+    <meta property="twitter:description"
+        content="19+ years of experience building hyperscale systems and leading global engineering teams.">
+    <meta property="twitter:image" content="https://vijayolety.com/og-image.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="achievements-page">
+    <div class="grid-background"></div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Vijay Olety<span class="dot">.</span></a>
+            <nav class="nav-menu">
+                <a href="experience.html">Experience</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="certifications.html">Certifications</a>
+                <a href="blog.html" class="active">Content</a>
+                <a href="projects.html">Projects</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle">Resume <span
+                            class="nav-dropdown-caret">&#9662;</span></button>
+                    <div class="nav-dropdown-menu">
+                        <a href="https://drive.google.com/uc?export=download&id=1Wx4PXzrqqVC-ztX3-LWetAD9wqZF_1fw"
+                            target="_blank" rel="noopener">For Humans 🙂</a>
+                        <a href="https://drive.google.com/uc?export=download&id=11uy1vMnvxzKj-ynAKpN3ltlov65F9Gnm"
+                            target="_blank" rel="noopener">For Robots 🤖</a>
+                    </div>
+                </div>
+                <a href="mailto:vijay.olety@gmail.com" class="nav-cta">Let's Talk</a>
+            </nav>
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="achievements-hero">
+            <div class="container">
+                <div class="hero-badge fade-in">
+                    <span class="badge-icon">🎞️</span>
+                    <span class="badge-text">Field Notes</span>
+                </div>
+                <h1 class="hero-title fade-up">LinkedIn <br><span class="gradient-text">Posts</span>.</h1>
+                <p class="hero-subtitle fade-up">Short, sharp lessons. New one every week.</p>
+            </div>
+        </section>
+
+        <section id="carousel-all" class="carousels">
+            <div class="container">
+                <div class="carousel-controls">
+                    <input id="carousel-search" type="search" placeholder="Search posts…" aria-label="Search posts">
+                    <span id="carousel-total" class="carousel-total"></span>
+                </div>
+                <div id="carousel-chips" class="chips" role="group" aria-label="Filter by topic"></div>
+                <div id="carousel-list"></div>
+                <p id="carousel-empty" class="carousel-empty" hidden>No posts match that search.</p>
+                <div class="category-actions">
+                    <button id="carousel-loadmore" type="button" class="load-more" hidden>Load more</button>
+                    <a href="blog.html" class="external-blog-link">← Back to Content</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Vijay Olety. Sharing hard lessons learned in a soft way.</p>
+        </div>
+    </footer>
+
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark mode">
+        <span class="moon-icon">🌙</span>
+        <span class="sun-icon">☀️</span>
+    </button>
+    <script src="app.js"></script>
+    <script src="carousels/carousels-data.js"></script>
+    <script src="carousels/carousels.js"></script>
+</body>
+
+</html>
