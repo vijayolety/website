@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Happy Birthday!</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #fbbf24;
+            --gold-soft: #fde68a;
+            --silver: #e5e7eb;
+            --rose: #fb7185;
+            --ok: #4ade80;
+            --bad: #fca5a5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(-45deg, #4a0404, #7f1d1d, #4c0519, #7f1d1d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--silver);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(229, 231, 235, 0.3);
+            margin: 0 0 0.8rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 3rem);
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 6vw, 2.2rem);
+        }
+
+        p {
+            text-align: center;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 560px;
+            margin: 0 auto 1.4rem;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                transform: translateY(-50px) scale(1.5);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-8px);
+            }
+
+            75% {
+                transform: translateX(8px);
+            }
+        }
+
+        .romantic-lights {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .light {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, rgba(0, 0, 0, 0) 70%);
+            animation: float 10s infinite alternate ease-in-out;
+        }
+
+        .light:nth-child(1) {
+            top: 10%;
+            left: 20%;
+            animation-duration: 12s;
+        }
+
+        .light:nth-child(2) {
+            top: 60%;
+            left: 80%;
+            animation-duration: 15s;
+            animation-delay: -2s;
+        }
+
+        .light:nth-child(3) {
+            top: 80%;
+            left: 10%;
+            animation-duration: 10s;
+            animation-delay: -5s;
+        }
+
+        .light:nth-child(4) {
+            top: 30%;
+            left: 60%;
+            animation-duration: 14s;
+            animation-delay: -7s;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 760px;
+            padding: 1.5rem 1.25rem;
+            z-index: 1;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .btn {
+            background: transparent;
+            color: var(--silver);
+            border: 2px solid var(--silver);
+            padding: 0.85rem 1.8rem;
+            font-size: 1.05rem;
+            font-family: inherit;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(229, 231, 235, 0.1);
+        }
+
+        .btn:hover {
+            background: var(--silver);
+            color: #4a0404;
+            transform: scale(1.04);
+        }
+
+        .btn.gold {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn.gold:hover {
+            background: var(--gold);
+            color: #4a0404;
+        }
+
+        .btn.small {
+            padding: 0.5rem 1.1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn[disabled] {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .row {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stat {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin: 0 0 0.8rem;
+        }
+
+        /* ---------- Puzzle ---------- */
+        .board {
+            --size: min(88vw, 52vh, 420px);
+            position: relative;
+            width: var(--size);
+            height: var(--size);
+            margin: 0.5rem 0 1.2rem;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 3px solid var(--gold-soft);
+            background: rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            touch-action: manipulation;
+        }
+
+        .tile {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 33.3333%;
+            height: 33.3333%;
+            background-size: 300% 300%;
+            background-origin: border-box;
+            background-clip: border-box;
+            border: 2px solid rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+            transition: transform 0.18s ease, opacity 0.6s ease;
+        }
+
+        .tile.blank {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .board.solved .tile.blank {
+            opacity: 1;
+        }
+
+        .board.solved .tile {
+            border-width: 0;
+            cursor: default;
+        }
+
+        .whole {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.7s ease 0.15s;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .board.solved .whole {
+            opacity: 1;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: inset 0 0 0 3px var(--gold), 0 0 0 rgba(251, 191, 36, 0);
+                filter: brightness(1);
+            }
+
+            50% {
+                box-shadow: inset 0 0 0 5px var(--gold), 0 0 22px rgba(251, 191, 36, 0.9);
+                filter: brightness(1.35);
+            }
+        }
+
+        .tile.hint {
+            animation: pulse 0.7s ease-in-out 3;
+            z-index: 2;
+        }
+
+        /* ---------- Cart game ---------- */
+        .hud {
+            position: sticky;
+            top: 0;
+            z-index: 6;
+            width: 100%;
+            max-width: 560px;
+            margin-bottom: 0.4rem;
+            padding: 0.5rem 0.7rem;
+            border-radius: 0 0 14px 14px;
+            background: rgba(60, 0, 15, 0.92);
+        }
+
+        .hud.hit .hud-top b {
+            color: var(--bad);
+        }
+
+        .hud-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .bar {
+            height: 10px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .bar>i {
+            display: block;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+        }
+
+        .tray {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.45rem;
+            width: 100%;
+            max-width: 440px;
+            margin: 0.6rem 0 1rem;
+            min-height: 4rem;
+        }
+
+        @media (min-width: 600px) {
+            .tray {
+                grid-template-columns: repeat(6, 1fr);
+                max-width: 560px;
+            }
+        }
+
+        .item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 0.4rem 0.1rem;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            position: relative;
+        }
+
+        .item .emo {
+            font-size: 1.9rem;
+            line-height: 1.15;
+            pointer-events: none;
+        }
+
+        .item .lbl {
+            font-size: 0.6rem;
+            line-height: 1.1;
+            opacity: 0.9;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .item.dragging {
+            z-index: 50;
+            transition: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .item.gone {
+            display: none;
+        }
+
+        .cart {
+            position: sticky;
+            bottom: 0.6rem;
+            z-index: 5;
+            width: 100%;
+            max-width: 440px;
+            min-height: 84px;
+            border: 2.5px dashed var(--gold-soft);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem;
+            background: rgba(50, 0, 14, 0.92);
+            transition: background 0.2s;
+        }
+
+        .cart.over {
+            background: rgba(251, 191, 36, 0.18);
+        }
+
+        .cart.shake {
+            animation: shake 0.35s;
+            border-color: var(--bad);
+        }
+
+        .cart .big {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .cart .in {
+            font-size: 1.1rem;
+            min-height: 1.4rem;
+            letter-spacing: 0.05rem;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .msg {
+            min-height: 1.5rem;
+            font-size: 0.95rem;
+            margin: 0.6rem 0 0;
+        }
+
+        .overlay-msg {
+            margin-top: 1rem;
+        }
+
+        /* ---------- Reveal / scratch ---------- */
+        .gift-tag {
+            letter-spacing: 0.25rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            margin-bottom: 0.3rem;
+        }
+
+        .value {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 14vw, 4.5rem);
+            color: var(--gold);
+            line-height: 1;
+            margin: 0.2rem 0 0.2rem;
+            text-shadow: 0 0 25px rgba(251, 191, 36, 0.4);
+        }
+
+        .scratch-wrap {
+            position: relative;
+            width: min(88vw, 360px);
+            height: 110px;
+            margin: 1rem 0 1.2rem;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff7ed;
+            border: 2px solid var(--gold-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .code {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: clamp(1.3rem, 6vw, 1.8rem);
+            color: #4a0404;
+            letter-spacing: 0.1rem;
+            text-align: center;
+            padding: 0 0.5rem;
+            word-break: break-all;
+        }
+
+        .scratch-wrap canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: crosshair;
+            transition: opacity 0.7s;
+        }
+
+        .scratch-wrap.done canvas {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ---------- Finale ---------- */
+        .coupons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 1.2rem;
+        }
+
+        .coupon {
+            background: rgba(255, 247, 237, 0.95);
+            color: #4a0404;
+            border-radius: 16px;
+            padding: 0.9rem 1rem;
+            border: 2px dashed #b45309;
+            text-align: center;
+        }
+
+        .coupon .store {
+            font-weight: 600;
+            letter-spacing: 0.1rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .coupon .amt {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #b45309;
+        }
+
+        .coupon .cd {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 1.15rem;
+            word-break: break-all;
+            margin: 0.2rem 0 0.6rem;
+        }
+
+        .coupon .btn {
+            color: #4a0404;
+            border-color: #4a0404;
+        }
+
+        .coupon .btn:hover {
+            background: #4a0404;
+            color: #fff;
+        }
+
+        #confetti {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            body,
+            .light {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="romantic-lights">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+    </div>
+
+    <!-- Welcome -->
+    <div id="welcome" class="screen active">
+        <h1 id="w-title">Happy Birthday!</h1>
+        <p id="w-text"></p>
+        <button class="btn gold" id="btn-start">Let's Play 🎁</button>
+    </div>
+
+    <!-- Game 1: sliding puzzle -->
+    <div id="g1" class="screen">
+        <h2>Game 1 · Picture Perfect</h2>
+        <p>Slide the tiles to put your picture back together.</p>
+        <div class="stat">Moves: <span id="moves">0</span></div>
+        <div class="board" id="board">
+            <div class="whole" id="whole"></div>
+        </div>
+        <div class="row">
+            <button class="btn small" id="btn-hint">Hint 💡</button>
+            <button class="btn small" id="btn-shuffle">Shuffle again</button>
+            <button class="btn gold" id="btn-g1-next" disabled>Claim gift 🎁</button>
+        </div>
+        <p class="msg" id="g1-msg"></p>
+    </div>
+
+    <!-- Game 2: fill the cart -->
+    <div id="g2" class="screen">
+        <h2>Game 2 · Fill the Cart</h2>
+        <p id="g2-intro"></p>
+        <div class="hud">
+            <div class="hud-top"><span>⏱ <b id="time">45</b>s</span><span>🛒 <b id="got">0</b>/<b id="need">6</b></span>
+            </div>
+            <div class="bar"><i id="timebar"></i></div>
+        </div>
+        <div class="tray" id="tray"></div>
+        <div class="cart" id="cart">
+            <div class="big">🛒</div>
+            <div class="in" id="cart-in"></div>
+        </div>
+        <p class="msg" id="g2-msg"></p>
+        <div class="row overlay-msg">
+            <button class="btn gold" id="btn-g2-start">Start the clock ⏱</button>
+            <button class="btn gold" id="btn-g2-next" style="display:none">Claim gift 🎁</button>
+        </div>
+    </div>
+
+    <!-- Reveal (scratch card), reused for both stores -->
+    <div id="reveal" class="screen">
+        <div class="gift-tag" id="rv-tag"></div>
+        <h2 id="rv-title"></h2>
+        <div class="value" id="rv-value"></div>
+        <div class="scratch-wrap" id="scratch-wrap">
+            <div class="code" id="rv-code"></div>
+            <canvas id="scratch"></canvas>
+        </div>
+        <div class="row">
+            <button class="btn small" id="btn-copy" disabled>Copy code</button>
+            <button class="btn gold" id="btn-rv-next" disabled>Next</button>
+        </div>
+        <p class="msg" id="rv-hint">✨ Scratch the silver with your finger ✨</p>
+    </div>
+
+    <!-- Finale -->
+    <div id="finale" class="screen">
+        <h1 id="f-title">Happy Birthday!</h1>
+        <p id="f-text"></p>
+        <div class="coupons" id="coupons"></div>
+    </div>
+
+    <canvas id="confetti"></canvas>
+
+    <script>
+        /* =====================================================================
+           CONFIG: EDIT EVERYTHING IN THIS BLOCK. All values below are placeholders.
+           ===================================================================== */
+        const CONFIG = {
+            herName: 'Cootoo',
+            photo: 'photo-puzzle.jpg',           // a SQUARE crop of your photo (non-square photos get squashed)
+            welcomeText: 'Two little games, two little surprises. Ready?',
+            finaleText: 'You deserve the whole mall. Go shop, my bujji baby. ❤️',
+            stores: {
+                westside: {
+                    name: 'Westside',
+                    value: '₹2,000',
+                    code: '1000980298961985',    // Westside
+                },
+                shoppers: {
+                    name: "Shoppers Stop",
+                    value: '₹1,000',
+                    code: '1000731388850112',    // Shoppers Stop
+                }
+            },
+            cart: {
+                seconds: 45,        // total time
+                penalty: 2,         // seconds lost when she grabs a decoy
+                // good: true  -> she'd love it (all of these must be collected)
+                // good: false -> decoy ("you'd never buy that!")
+                items: [
+                    { emoji: '👗', label: 'Dress', good: true },
+                    { emoji: '👜', label: 'Handbag', good: true },
+                    { emoji: '👠', label: 'Heels', good: true },
+                    { emoji: '💄', label: 'Lipstick', good: true },
+                    { emoji: '🕶️', label: 'Sunglasses', good: true },
+                    { emoji: '🧣', label: 'Scarf', good: true },
+                    { emoji: '👟', label: 'Sneakers', good: true },
+                    { emoji: '💍', label: 'Ring', good: true },
+                    { emoji: '🌸', label: 'Perfume', good: true },
+                    { emoji: '👚', label: 'Top', good: true },
+                    { emoji: '👖', label: 'Jeans', good: true },
+                    { emoji: '🧥', label: 'Jacket', good: true },
+                    { emoji: '⌚', label: 'Watch', good: true },
+                    { emoji: '🎒', label: 'Backpack', good: true },
+                    { emoji: '💅', label: 'Nail polish', good: true },
+                    { emoji: '🩴', label: 'Sandals', good: true },
+                    { emoji: '🎀', label: 'Hair clips', good: true },
+                    { emoji: '📿', label: 'Necklace', good: true },
+                    { emoji: '🕯️', label: 'Candle', good: true },
+                    { emoji: '☕', label: 'Chai mug', good: true },
+                    { emoji: '🧦', label: 'My old socks', good: false },
+                    { emoji: '🏋️', label: 'Dumbbells', good: false },
+                    { emoji: '🧹', label: 'Broom', good: false },
+                    { emoji: '🪠', label: 'Plunger', good: false },
+                    { emoji: '🔧', label: 'Wrench', good: false },
+                    { emoji: '📠', label: 'Fax machine', good: false },
+                    { emoji: '🪣', label: 'Bucket', good: false },
+                    { emoji: '🪤', label: 'Mouse trap', good: false },
+                    { emoji: '🛢️', label: 'Oil drum', good: false },
+                    { emoji: '🧯', label: 'Fire extinguisher', good: false }
+                ]
+            }
+        };
+
+        /* ===================== helpers ===================== */
+        const $ = (id) => document.getElementById(id);
+        const store = {
+            get(k) { try { return localStorage.getItem('bday_' + k); } catch (e) { return null; } },
+            set(k, v) { try { localStorage.setItem('bday_' + k, v); } catch (e) { } }
+        };
+        function show(id) {
+            document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+            $(id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+        function copyText(text, btn) {
+            const done = () => { const o = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => (btn.textContent = o), 1600); };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(done, () => fallback());
+            } else fallback();
+            function fallback() {
+                const t = document.createElement('textarea');
+                t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+                document.body.appendChild(t); t.select();
+                try { document.execCommand('copy'); done(); } catch (e) { } t.remove();
+            }
+        }
+
+        /* ===================== confetti ===================== */
+        const cf = $('confetti'), cctx = cf.getContext('2d');
+        let parts = [], cfRunning = false;
+        function sizeCf() { cf.width = innerWidth; cf.height = innerHeight; }
+        addEventListener('resize', sizeCf); sizeCf();
+        function confetti() {
+            const colors = ['#fbbf24', '#fde68a', '#fb7185', '#ffffff', '#f97316', '#4ade80'];
+            for (let i = 0; i < 160; i++) {
+                parts.push({
+                    x: innerWidth / 2, y: innerHeight * 0.45, vx: (Math.random() - 0.5) * 16, vy: -Math.random() * 15 - 4,
+                    s: Math.random() * 7 + 4, c: colors[(Math.random() * colors.length) | 0], r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, life: 0
+                });
+            }
+            if (!cfRunning) { cfRunning = true; requestAnimationFrame(tickCf); }
+        }
+        function tickCf() {
+            cctx.clearRect(0, 0, cf.width, cf.height);
+            parts.forEach((p) => {
+                p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+                cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.r);
+                cctx.fillStyle = p.c; cctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); cctx.restore();
+            });
+            parts = parts.filter((p) => p.y < cf.height + 20 && p.life < 220);
+            if (parts.length) requestAnimationFrame(tickCf); else { cfRunning = false; cctx.clearRect(0, 0, cf.width, cf.height); }
+        }
+
+        /* ===================== welcome ===================== */
+        $('w-title').textContent = `Happy Birthday, ${CONFIG.herName}!`;
+        $('w-text').textContent = CONFIG.welcomeText;
+        $('btn-start').onclick = () => { show('g1'); initPuzzle(); };
+
+        /* ===================== game 1: sliding puzzle ===================== */
+        const board = $('board'), N = 3;
+        let order = [], blank = N * N - 1, moves = 0, solved = false, tiles = [];
+
+        $('whole').style.backgroundImage = `url("${CONFIG.photo}")`;
+        function buildTiles() {
+            tiles.forEach((t) => t && t.remove());
+            tiles = [];
+            for (let id = 0; id < N * N; id++) {
+                const t = document.createElement('div');
+                t.className = 'tile' + (id === N * N - 1 ? ' blank' : '');
+                t.style.backgroundImage = `url("${CONFIG.photo}")`;
+                t.style.backgroundPosition = `${(id % N) * 50}% ${Math.floor(id / N) * 50}%`;
+                t.addEventListener('pointerdown', (e) => { e.preventDefault(); tapTile(id); });
+                board.appendChild(t);
+                tiles[id] = t;
+            }
+        }
+        function place() {
+            order.forEach((id, pos) => {
+                tiles[id].style.transform = `translate(${(pos % N) * 100}%, ${Math.floor(pos / N) * 100}%)`;
+            });
+        }
+        function neighbors(pos) {
+            const r = Math.floor(pos / N), c = pos % N, n = [];
+            if (r > 0) n.push(pos - N); if (r < N - 1) n.push(pos + N);
+            if (c > 0) n.push(pos - 1); if (c < N - 1) n.push(pos + 1);
+            return n;
+        }
+        function initPuzzle() {
+            if (!tiles.length) buildTiles();
+            shufflePuzzle();
+        }
+        function shufflePuzzle() {
+            solved = false; moves = 0; $('moves').textContent = 0;
+            board.classList.remove('solved'); $('btn-g1-next').disabled = true; $('g1-msg').textContent = '';
+            order = Array.from({ length: N * N }, (_, i) => i); // order[pos] = tile id
+            blank = N * N - 1;
+            let prev = -1;
+            // random legal moves from the solved state -> always solvable
+            for (let i = 0; i < 160; i++) {
+                const opts = neighbors(blank).filter((p) => p !== prev);
+                const p = opts[(Math.random() * opts.length) | 0];
+                [order[blank], order[p]] = [order[p], order[blank]];
+                prev = blank; blank = p;
+            }
+            if (order.every((id, i) => id === i)) return shufflePuzzle();
+            place();
+        }
+        function tapTile(id) {
+            if (solved) return;
+            const pos = order.indexOf(id);
+            if (!neighbors(blank).includes(pos)) return;
+            [order[blank], order[pos]] = [order[pos], order[blank]];
+            blank = pos; moves++; $('moves').textContent = moves; place();
+            $('g1-msg').textContent = ''; tiles.forEach((t) => t.classList.remove('hint'));
+            if (order.every((tid, i) => tid === i)) {
+                solved = true; board.classList.add('solved'); confetti();
+                $('g1-msg').textContent = `Solved in ${moves} moves. Beautiful ❤️`;
+                $('btn-g1-next').disabled = false;
+            }
+        }
+        /* Hint: BFS from the solved state gives every position its exact distance to solved,
+           so the hint is always a truly optimal next move. Built lazily on first use (~181k states). */
+        let dist = null;
+        function buildDist() {
+            dist = new Map();
+            const start = Array.from({ length: N * N }, (_, i) => i);
+            dist.set(start.join(''), 0);
+            let frontier = [{ o: start, b: N * N - 1 }];
+            while (frontier.length) {
+                const next = [];
+                for (const { o, b } of frontier) {
+                    const d = dist.get(o.join(''));
+                    for (const p of neighbors(b)) {
+                        const n = o.slice();[n[b], n[p]] = [n[p], n[b]];
+                        const k = n.join('');
+                        if (!dist.has(k)) { dist.set(k, d + 1); next.push({ o: n, b: p }); }
+                    }
+                }
+                frontier = next;
+            }
+        }
+        let hintTimer;
+        $('btn-hint').onclick = () => {
+            if (solved) return;
+            if (!dist) buildDist();
+            const cur = dist.get(order.join(''));
+            let best = null;
+            for (const p of neighbors(blank)) {
+                const n = order.slice();[n[blank], n[p]] = [n[p], n[blank]];
+                if (dist.get(n.join('')) < cur) { best = p; break; }
+            }
+            if (best === null) return;
+            const t = tiles[order[best]];
+            t.classList.remove('hint'); void t.offsetWidth; t.classList.add('hint');
+            clearTimeout(hintTimer); hintTimer = setTimeout(() => t.classList.remove('hint'), 2200);
+            $('g1-msg').textContent = `💡 Slide the glowing tile into the empty space (${cur} move${cur === 1 ? '' : 's'} to go at best)`;
+        };
+        $('btn-shuffle').onclick = shufflePuzzle;
+        $('btn-g1-next').onclick = () => { store.set('g1', '1'); openReveal('westside', () => { show('g2'); initCart(); }, 'Next game →'); };
+
+        /* ===================== game 2: fill the cart ===================== */
+        const tray = $('tray'), cart = $('cart');
+        let need = 0, got = 0, endAt = 0, timer = null, playing = false;
+
+        function initCart() {
+            need = CONFIG.cart.items.filter((i) => i.good).length;
+            $('need').textContent = need;
+            const decoys = CONFIG.cart.items.length - need;
+            $('g2-intro').textContent = `Drag (or tap) the ${need} things you love into the cart. Careful: ${decoys} impostors are hiding in there, and each one costs you ${CONFIG.cart.penalty} seconds. You get ${CONFIG.cart.seconds} seconds.`;
+            resetCart(); $('btn-g2-start').style.display = ''; $('btn-g2-next').style.display = 'none';
+        }
+        function resetCart() {
+            clearInterval(timer); playing = false; got = 0;
+            $('got').textContent = 0; $('time').textContent = CONFIG.cart.seconds; $('timebar').style.width = '100%';
+            $('cart-in').textContent = ''; $('g2-msg').textContent = ''; $('g2-msg').style.color = '';
+            tray.innerHTML = '';
+            const list = CONFIG.cart.items.slice().sort(() => Math.random() - 0.5);
+            list.forEach((it) => {
+                const el = document.createElement('div');
+                el.className = 'item'; el.style.visibility = 'hidden';
+                el.innerHTML = `<span class="emo">${it.emoji}</span><span class="lbl">${it.label}</span>`;
+                attachDrag(el, it); tray.appendChild(el);
+            });
+        }
+        $('btn-g2-start').onclick = () => {
+            resetCart(); playing = true; $('btn-g2-start').style.display = 'none';
+            tray.querySelectorAll('.item').forEach((e) => (e.style.visibility = 'visible'));
+            endAt = Date.now() + CONFIG.cart.seconds * 1000;
+            timer = setInterval(tick, 100); tick();
+        };
+        function tick() {
+            const left = Math.max(0, endAt - Date.now());
+            $('time').textContent = Math.ceil(left / 1000);
+            $('timebar').style.width = (left / (CONFIG.cart.seconds * 1000)) * 100 + '%';
+            if (left <= 0) lose();
+        }
+        function lose() {
+            clearInterval(timer); playing = false;
+            const m = $('g2-msg'); m.style.color = 'var(--bad)'; m.textContent = "Time's up! ⏰ The sale is still on, try again 😉";
+            $('btn-g2-start').textContent = 'Try again 🔁'; $('btn-g2-start').style.display = '';
+        }
+        function win() {
+            clearInterval(timer); playing = false; confetti();
+            const m = $('g2-msg'); m.style.color = 'var(--ok)'; m.textContent = 'Cart full! Bill paid by me 😎❤️';
+            $('btn-g2-next').style.display = '';
+        }
+        function addToCart(el, it) {
+            if (!playing) return false;
+            const m = $('g2-msg');
+            if (it.good) {
+                got++; $('got').textContent = got;
+                el.classList.add('gone'); $('cart-in').textContent += it.emoji;
+                m.style.color = 'var(--ok)'; m.textContent = `✅ ${it.label}! Good choice`;
+                if (got >= need) win();
+                return true;
+            }
+            endAt -= CONFIG.cart.penalty * 1000; tick();
+            if (!playing) return false; // the penalty ran the clock out: lose() already showed its message
+            const hud = document.querySelector('.hud'); hud.classList.add('hit'); setTimeout(() => hud.classList.remove('hit'), 500);
+            m.style.color = 'var(--bad)'; m.textContent = `❌ ${it.label}? You'd never buy that! (-${CONFIG.cart.penalty}s)`;
+            cart.classList.remove('shake'); void cart.offsetWidth; cart.classList.add('shake');
+            return false;
+        }
+        function attachDrag(el, it) {
+            let sx, sy, moved, active = false;
+            el.addEventListener('pointerdown', (e) => {
+                if (!playing) return;
+                active = true; moved = false; sx = e.clientX; sy = e.clientY;
+                el.setPointerCapture(e.pointerId); el.classList.add('dragging');
+            });
+            el.addEventListener('pointermove', (e) => {
+                if (!active) return;
+                const dx = e.clientX - sx, dy = e.clientY - sy;
+                if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
+                el.style.transform = `translate(${dx}px, ${dy}px) scale(1.12)`;
+                const r = cart.getBoundingClientRect();
+                cart.classList.toggle('over', e.clientX > r.left - 20 && e.clientX < r.right + 20 && e.clientY > r.top - 20 && e.clientY < r.bottom + 20);
+            });
+            const end = (e) => {
+                if (!active) return; active = false;
+                el.classList.remove('dragging'); el.style.transform = ''; cart.classList.remove('over');
+                const r = cart.getBoundingClientRect();
+                const inCart = e.clientX > r.left - 20 && e.clientX < r.right + 20 && e.clientY > r.top - 20 && e.clientY < r.bottom + 20;
+                if (!moved || inCart) addToCart(el, it); // a tap also counts
+            };
+            el.addEventListener('pointerup', end);
+            el.addEventListener('pointercancel', () => { active = false; el.classList.remove('dragging'); el.style.transform = ''; cart.classList.remove('over'); });
+        }
+        $('btn-g2-next').onclick = () => { store.set('g2', '1'); openReveal('shoppers', showFinale, 'See everything 🎁'); };
+
+        /* ===================== reveal: scratch card ===================== */
+        const sc = $('scratch'), sctx = sc.getContext('2d'), wrap = $('scratch-wrap');
+        let scratching = false, lastPt = null, revealed = false, moveCount = 0, curStore = null;
+
+        function openReveal(key, next, nextLabel) {
+            curStore = CONFIG.stores[key]; revealed = false;
+            $('rv-tag').textContent = 'Gift unlocked';
+            $('rv-title').textContent = `${curStore.name} gift card`;
+            $('rv-value').textContent = curStore.value;
+            $('rv-code').textContent = curStore.code;
+            $('rv-hint').textContent = '✨ Scratch the silver with your finger ✨';
+            $('btn-copy').disabled = true; $('btn-rv-next').disabled = true; $('btn-rv-next').textContent = nextLabel;
+            $('btn-copy').onclick = (e) => copyText(curStore.code, e.currentTarget);
+            $('btn-rv-next').onclick = next;
+            wrap.classList.remove('done');
+            show('reveal'); initScratch();
+        }
+        function initScratch() {
+            const r = wrap.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+            sc.width = Math.round(r.width * dpr); sc.height = Math.round(r.height * dpr);
+            sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            sctx.globalCompositeOperation = 'source-over';
+            const g = sctx.createLinearGradient(0, 0, r.width, r.height);
+            g.addColorStop(0, '#d1d5db'); g.addColorStop(0.5, '#f3f4f6'); g.addColorStop(1, '#9ca3af');
+            sctx.fillStyle = g; sctx.fillRect(0, 0, r.width, r.height);
+            sctx.fillStyle = 'rgba(0,0,0,0.35)'; sctx.font = '600 18px Montserrat, sans-serif';
+            sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
+            sctx.fillText('✨ SCRATCH HERE ✨', r.width / 2, r.height / 2);
+            sctx.globalCompositeOperation = 'destination-out';
+            sctx.lineWidth = 44; sctx.lineCap = 'round'; sctx.lineJoin = 'round';
+            moveCount = 0;
+        }
+        function pt(e) { const r = sc.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+        sc.addEventListener('pointerdown', (e) => {
+            if (revealed) return; scratching = true; sc.setPointerCapture(e.pointerId); lastPt = pt(e); dot(lastPt);
+        });
+        sc.addEventListener('pointermove', (e) => {
+            if (!scratching || revealed) return;
+            const p = pt(e);
+            sctx.beginPath(); sctx.moveTo(lastPt.x, lastPt.y); sctx.lineTo(p.x, p.y); sctx.stroke();
+            lastPt = p;
+            if (++moveCount % 6 === 0) checkScratch();
+        });
+        const stopScratch = () => { scratching = false; if (!revealed) checkScratch(); };
+        sc.addEventListener('pointerup', stopScratch); sc.addEventListener('pointercancel', stopScratch);
+        function dot(p) { sctx.beginPath(); sctx.arc(p.x, p.y, 22, 0, Math.PI * 2); sctx.fill(); }
+        function checkScratch() {
+            const w = sc.width, h = sc.height, data = sctx.getImageData(0, 0, w, h).data;
+            let clear = 0, total = 0;
+            for (let y = 0; y < h; y += 6) for (let x = 0; x < w; x += 6) { total++; if (data[(y * w + x) * 4 + 3] === 0) clear++; }
+            if (clear / total > 0.5) finishReveal();
+        }
+        function finishReveal() {
+            if (revealed) return; revealed = true; scratching = false;
+            wrap.classList.add('done'); confetti();
+            $('btn-copy').disabled = false; $('btn-rv-next').disabled = false;
+            $('rv-hint').textContent = 'Tap "Copy code", you will need it later 😉';
+        }
+
+        /* ===================== finale ===================== */
+        function showFinale() {
+            $('f-title').textContent = `Happy Birthday, ${CONFIG.herName}!`;
+            $('f-text').textContent = CONFIG.finaleText;
+            const box = $('coupons'); box.innerHTML = '';
+            Object.values(CONFIG.stores).forEach((s) => {
+                const d = document.createElement('div'); d.className = 'coupon';
+                d.innerHTML = `<div class="store"></div><div class="amt"></div><div class="cd"></div><button class="btn small">Copy code</button>`;
+                d.querySelector('.store').textContent = s.name;
+                d.querySelector('.amt').textContent = s.value;
+                d.querySelector('.cd').textContent = s.code;
+                d.querySelector('button').onclick = (e) => copyText(s.code, e.currentTarget);
+                box.appendChild(d);
+            });
+            show('finale'); confetti();
+        }
+
+        /* ===================== resume if she reloads ===================== */
+        if (/[?&]reset/.test(location.search)) { try { localStorage.removeItem('bday_g1'); localStorage.removeItem('bday_g2'); } catch (e) { } }
+        if (store.get('g1') && store.get('g2')) showFinale();
+    </script>
+</body>
+
+</html>
