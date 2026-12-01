@@ -10,3 +10,6 @@ Thumbs.db
 
 # Source PDFs should not be published
 carousels/**/*.pdf
+
+# Source carousel PDFs dropped in the project root are not published
+/20*.pdf
