@@ -22,7 +22,7 @@ window.CAROUSELS = [
     "slug": "2026-11-24-cold-storage-hot-takes",
     "title": "Cold Storage, Hot Takes",
     "date": "2026-11-24",
-    "tag": "Cloud Storage",
+    "tag": "Cloud",
     "desc": "",
     "pages": 6,
     "url": ""
@@ -31,7 +31,7 @@ window.CAROUSELS = [
     "slug": "2026-11-18-artificial-artificial-intelligence",
     "title": "Artificial Artificial Intelligence",
     "date": "2026-11-18",
-    "tag": "Cloud History",
+    "tag": "Cloud",
     "desc": "",
     "pages": 6,
     "url": ""
@@ -40,7 +40,7 @@ window.CAROUSELS = [
     "slug": "2026-11-11-sneakernet-but-18-wheels",
     "title": "Sneakernet, But 18 Wheels",
     "date": "2026-11-11",
-    "tag": "Cloud Logistics",
+    "tag": "Cloud",
     "desc": "",
     "pages": 5,
     "url": ""
@@ -49,7 +49,7 @@ window.CAROUSELS = [
     "slug": "2026-11-04-100-terms-apply",
     "title": "100%* Terms Apply",
     "date": "2026-11-04",
-    "tag": "Cloud Reliability",
+    "tag": "Cloud",
     "desc": "",
     "pages": 8,
     "url": ""
@@ -67,7 +67,7 @@ window.CAROUSELS = [
     "slug": "2026-10-21-the-free-lunch-trick",
     "title": "The Free Lunch Trick",
     "date": "2026-10-21",
-    "tag": "Cloud Economics",
+    "tag": "Cloud",
     "desc": "",
     "pages": 9,
     "url": ""
@@ -94,7 +94,7 @@ window.CAROUSELS = [
     "slug": "2026-09-23-global-warming-load-balancer-edition",
     "title": "Global Warming: Load Balancer Edition",
     "date": "2026-09-23",
-    "tag": "Cloud Infrastructure",
+    "tag": "Cloud",
     "desc": "",
     "pages": 5,
     "url": ""
